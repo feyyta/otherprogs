@@ -14,8 +14,8 @@ Réimplémentation de `popen(3)` sur descripteurs bruts : lance `file` avec `exe
 
 ```mermaid
 flowchart LR
-    P["parent<br/>ft_popen(\"ls\", argv, 'r')"] -->|"pipe()"| PIPE[("pipe")]
-    P -->|"fork()"| C["enfant<br/>dup2(pipe, STDOUT)<br/>execvp(\"ls\")"]
+    P["parent<br/>ft_popen('ls', argv, 'r')"] -->|"pipe()"| PIPE[("pipe")]
+    P -->|"fork()"| C["enfant<br/>dup2(pipe, STDOUT)<br/>execvp('ls')"]
     C -- écrit --> PIPE
     PIPE -- "fd renvoyé" --> P
 ```

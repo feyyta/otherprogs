@@ -14,8 +14,8 @@ Re-implementation of `popen(3)` on raw file descriptors: spawns `file` with `exe
 
 ```mermaid
 flowchart LR
-    P["parent<br/>ft_popen(\"ls\", argv, 'r')"] -->|"pipe()"| PIPE[("pipe")]
-    P -->|"fork()"| C["child<br/>dup2(pipe, STDOUT)<br/>execvp(\"ls\")"]
+    P["parent<br/>ft_popen('ls', argv, 'r')"] -->|"pipe()"| PIPE[("pipe")]
+    P -->|"fork()"| C["child<br/>dup2(pipe, STDOUT)<br/>execvp('ls')"]
     C -- writes --> PIPE
     PIPE -- "returned fd" --> P
 ```
